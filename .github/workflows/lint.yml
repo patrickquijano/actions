@@ -37,6 +37,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install yamllint
         run: pipx install yamllint==1.38.0
+      - name: Install ShellCheck
+        run: pipx install shellcheck-py==0.12.0.1
       - name: Check formatting
         run: pnpm run format:check
       - name: Lint Markdown
@@ -45,3 +47,6 @@ jobs:
       - name: Lint YAML
         if: ${{ !cancelled() }}
         run: pnpm run lint:yaml
+      - name: Check the actions
+        if: ${{ !cancelled() }}
+        run: pnpm run lint:actions
