@@ -1,0 +1,15 @@
+---
+# Aligned with Prettier, which formats YAML in this repository.
+extends: default
+
+ignore: |
+  node_modules/
+  .husky/_/
+
+rules:
+  braces: { min-spaces-inside: 0, max-spaces-inside: 1 }
+  comments: { min-spaces-from-content: 1 }
+  indentation: { spaces: 2 }
+  line-length: disable
+  quoted-strings: { required: only-when-needed }
+  truthy: { check-keys: false }

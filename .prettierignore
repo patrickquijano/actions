@@ -1,0 +1,5 @@
+node_modules/
+package-lock.json
+.husky/_/
+# Legal text stays exactly as published.
+LICENSE.md
