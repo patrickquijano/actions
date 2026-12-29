@@ -22,9 +22,12 @@ paths:
 
 ## Steps
 
-- Set `shell` to `bash` unless the action targets Windows only.
+- Set `shell: sh` and write POSIX shell. Actions support every Linux system, such as Ubuntu, Alpine, Fedora, and RHEL.
+- Use only POSIX utilities and options: no `sed -i`, `grep -P`, `readlink -f`, or `echo -e`. Print a variable with `printf '%s\n'`, because `echo` treats a backslash differently in each shell. For any other tool, such as `curl` or `jq`, check `command -v` first and fail with an `::error::` message that names it.
+- Never install a package or call a distribution's package manager, unless that is the job of the action.
+- `sh` has no `pipefail`. Store the output of a command that can fail in a variable before you pipe it.
 - Write outputs to `"${GITHUB_OUTPUT}"`. Use a random delimiter for a value that can hold a newline.
-- Move a script longer than about 20 lines to a file in the action directory, and call it through `"${GITHUB_ACTION_PATH}"`.
+- Move a script longer than about 20 lines to a `.sh` file in the action directory. Start it with `#!/bin/sh` and `set -eu`, and call it with `sh "${GITHUB_ACTION_PATH}/<file>.sh"`.
 - Reference another action in this repository with the `$/` prefix, never with `patrickquijano/actions/...@ref`.
 
 Verify: `pnpm run check`, then a passing test workflow run for the changed action.

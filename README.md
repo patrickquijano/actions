@@ -50,15 +50,21 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 .github/
   dependabot.yml             Weekly updates for npm packages and pinned actions
   workflows/
-    lint.yml                 Format check and linters
+    lint.yml                 Format check, linters, and action check
     test-<action-name>.yml   Test workflow for one action
+.claude/skills/
+  build-composite-action/    Claude Code skill that adds or updates an action
+scripts/
+  check-actions.mjs          Check that every action follows the project rules
 ```
 
 ## Add a composite action
 
+In Claude Code, run `/build-composite-action <what the action does>` to do these steps. To do them yourself:
+
 1. Create a directory at the repository root. Use a short kebab-case name that starts with a verb, such as `setup-tools`.
 
-2. Add `<action-name>/action.yml`. Every `run` step needs a `shell`.
+2. Add `<action-name>/action.yml`. Every `run` step needs `shell: sh` and a POSIX script, so that the action works on every Linux system.
 
    ```yaml
    ---
@@ -80,18 +86,18 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
      using: composite
      steps:
        - id: greet
-         shell: bash
+         shell: sh
          env:
            GREET_NAME: ${{ inputs.name }}
          run: |
            greeting="Hello, ${GREET_NAME}"
-           echo "${greeting}"
-           echo "greeting=${greeting}" >> "${GITHUB_OUTPUT}"
+           printf '%s\n' "${greeting}"
+           printf 'greeting=%s\n' "${greeting}" >> "${GITHUB_OUTPUT}"
    ```
 
 3. Add `<action-name>/README.md` with the purpose, inputs, outputs, required permissions, and one example.
 
-4. Add `.github/workflows/test-<action-name>.yml`. The `$/` prefix [runs the action from the same repository and commit](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions), so no checkout is needed.
+4. Add `.github/workflows/test-<action-name>.yml`. The `$/` prefix [runs the action from the same repository and commit](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions), so no checkout is needed. The empty `container` value runs the job on the Ubuntu runner itself. The other values cover Alpine, Fedora, and RHEL through its [Universal Base Image](https://catalog.redhat.com/en/software/containers/ubi10/66f2a8d39bdbdc1b74e81460).
 
    ```yaml
    ---
@@ -108,15 +114,21 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 
    jobs:
      test:
+       name: Test on ${{ matrix.container || 'ubuntu' }}
        runs-on: ubuntu-26.04
+       container: ${{ matrix.container }}
        timeout-minutes: 10
+       strategy:
+         fail-fast: false
+         matrix:
+           container: ['', alpine:3, fedora:latest, registry.access.redhat.com/ubi10/ubi]
        steps:
          - id: greet
            uses: $/greet
            with:
              name: Octocat
          - name: Check the output
-           shell: bash
+           shell: sh
            env:
              GREETING: ${{ steps.greet.outputs.greeting }}
            run: test "${GREETING}" = "Hello, Octocat"
@@ -135,24 +147,25 @@ Prerequisites:
 - Node.js 22.12 or later
 - [pnpm](https://pnpm.io/installation) 10 or later, which switches to the version pinned in `package.json`
 - Python 3.12 or later, for the Git and Claude Code hooks
-- [pipx](https://pipx.pypa.io/), to install yamllint
-- [yamllint](https://yamllint.readthedocs.io/en/stable/quickstart.html), on your `PATH`
+- [pipx](https://pipx.pypa.io/), to install yamllint and ShellCheck
+- [yamllint](https://yamllint.readthedocs.io/en/stable/quickstart.html) and [ShellCheck](https://www.shellcheck.net/), on your `PATH`
 
 Install the tools and the Git hooks:
 
 ```sh
-pipx install yamllint
+pipx install yamllint shellcheck-py
 pnpm install
 ```
 
-| Command                 | Purpose                                                    |
-| ----------------------- | ---------------------------------------------------------- |
-| `pnpm run format`       | Format Markdown, YAML, and JSON files with Prettier        |
-| `pnpm run format:check` | Report files that are not formatted                        |
-| `pnpm run lint`         | Run both linters                                           |
-| `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                 |
-| `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error |
-| `pnpm run check`        | Run the format check and both linters                      |
+| Command                 | Purpose                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `pnpm run format`       | Format Markdown, YAML, and JSON files with Prettier                           |
+| `pnpm run format:check` | Report files that are not formatted                                           |
+| `pnpm run lint`         | Run every linter and the action check                                         |
+| `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                                    |
+| `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error                    |
+| `pnpm run lint:actions` | Check every action against the project rules, with ShellCheck for its scripts |
+| `pnpm run check`        | Run the format check, the linters, and the action check                       |
 
 The [Lint workflow](.github/workflows/lint.yml) runs the same checks on every pull request and on every push to `main`.
 
