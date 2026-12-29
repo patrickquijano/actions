@@ -47,8 +47,10 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 <action-name>/
   action.yml                 Action metadata and steps
   README.md                  Inputs, outputs, permissions, and example
-.github/workflows/
-  test-<action-name>.yml     Test workflow for one action
+.github/
+  workflows/
+    lint.yml                 Format check and linters
+    test-<action-name>.yml   Test workflow for one action
 ```
 
 ## Add a composite action
@@ -105,7 +107,8 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 
    jobs:
      test:
-       runs-on: ubuntu-latest
+       runs-on: ubuntu-26.04
+       timeout-minutes: 10
        steps:
          - id: greet
            uses: $/greet
@@ -147,6 +150,8 @@ pnpm install
 | `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                 |
 | `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error |
 | `pnpm run check`        | Run the format check and both linters                      |
+
+The [Lint workflow](.github/workflows/lint.yml) runs the same checks on every pull request and on every push to `main`.
 
 ## Contributing
 

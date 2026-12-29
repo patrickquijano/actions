@@ -10,7 +10,7 @@ Follow the [commit and branch rules](.claude/rules/commits.md). The `commit-msg`
 
 1. Follow the [README rule](CLAUDE.md#readmemd).
 2. Run the check in [Development](README.md#development) and fix every problem.
-3. Open the pull request against `main`. Explain what changed and why.
+3. Open the pull request against `main`. Explain what changed and why. The Lint workflow must pass.
 4. Say when a change breaks existing users of an action, such as a renamed or removed input.
 
 ## Reporting issues
