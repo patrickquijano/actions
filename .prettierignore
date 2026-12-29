@@ -1,5 +1,5 @@
 node_modules/
-package-lock.json
+pnpm-lock.yaml
 .husky/_/
 # Legal text stays exactly as published.
 LICENSE.md

@@ -1,16 +1,17 @@
 {
   "name": "actions",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "npm run lint:md && npm run lint:yaml",
+    "lint": "pnpm run lint:md && pnpm run lint:yaml",
     "lint:md": "markdownlint-cli2",
     "lint:yaml": "yamllint --strict .",
-    "check": "npm run format:check && npm run lint",
+    "check": "pnpm run format:check && pnpm run lint",
     "prepare": "husky"
   },
   "devDependencies": {

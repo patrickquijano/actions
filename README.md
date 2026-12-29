@@ -120,13 +120,14 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 
 5. Add a row to [Available actions](#available-actions), with the action name linked to its README.
 
-6. Run `npm run format` and `npm run check`, then open a pull request.
+6. Run `pnpm run format` and `pnpm run check`, then open a pull request.
 
 ## Development
 
 Prerequisites:
 
-- Node.js 22.12 or later, with npm
+- Node.js 22.12 or later
+- [pnpm](https://pnpm.io/installation) 10 or later, which switches to the version pinned in `package.json`
 - Python 3.12 or later, for the Git and Claude Code hooks
 - [pipx](https://pipx.pypa.io/), to install yamllint
 - [yamllint](https://yamllint.readthedocs.io/en/stable/quickstart.html), on your `PATH`
@@ -135,17 +136,17 @@ Install the tools and the Git hooks:
 
 ```sh
 pipx install yamllint
-npm install
+pnpm install
 ```
 
-| Command                | Purpose                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| `npm run format`       | Format Markdown, YAML, and JSON files with Prettier        |
-| `npm run format:check` | Report files that are not formatted                        |
-| `npm run lint`         | Run both linters                                           |
-| `npm run lint:md`      | Lint Markdown files with markdownlint-cli2                 |
-| `npm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error |
-| `npm run check`        | Run the format check and both linters                      |
+| Command                 | Purpose                                                    |
+| ----------------------- | ---------------------------------------------------------- |
+| `pnpm run format`       | Format Markdown, YAML, and JSON files with Prettier        |
+| `pnpm run format:check` | Report files that are not formatted                        |
+| `pnpm run lint`         | Run both linters                                           |
+| `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                 |
+| `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error |
+| `pnpm run check`        | Run the format check and both linters                      |
 
 ## Contributing
 

@@ -27,4 +27,4 @@ paths:
 - Move a script longer than about 20 lines to a file in the action directory, and call it through `"${GITHUB_ACTION_PATH}"`.
 - Reference another action in this repository with the `$/` prefix, never with `patrickquijano/actions/...@ref`.
 
-Verify: `npm run check`, then a passing test workflow run for the changed action.
+Verify: `pnpm run check`, then a passing test workflow run for the changed action.

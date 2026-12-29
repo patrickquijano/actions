@@ -5,7 +5,7 @@
 ## README.md
 
 - Update `README.md` in the same pull request as every change to the repository. Skip the edit only when every statement in `README.md` stays true and complete, and say so in the pull request.
-- npm script, tool, minimum version, path, or release practice changed → update the section that names it.
+- Package script, tool, minimum version, path, or release practice changed → update the section that names it.
 - Input, output, or permission changed → update the README in the action's own directory.
 - Never copy `README.md` content into this file or `.claude/rules/`. Refer to the section by name. When they disagree, check the repository files, then fix the wrong side in the same change.
 
@@ -37,7 +37,7 @@
 
 ## Definition of done
 
-- [ ] `npm run check` passes.
+- [ ] `pnpm run check` passes.
 - [ ] A changed action has a test workflow that covers the change.
 - [ ] `README.md` matches the repository.
 

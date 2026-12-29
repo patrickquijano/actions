@@ -19,10 +19,10 @@ MAX_REPORT = 4000
 
 
 def run(script: str) -> str:
-    """Run one npm script from the repo root; return "" on success, else its report."""
+    """Run one package script from the repo root; return "" on success, else its report."""
     try:
         result = subprocess.run(
-            ["npm", "run", "--silent", script],
+            ["pnpm", "run", "--silent", script],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -31,13 +31,13 @@ def run(script: str) -> str:
             check=False,
         )
     except FileNotFoundError:
-        return "npm is not installed. Follow the Development section of README.md."
+        return "pnpm is not installed. Follow the Development section of README.md."
     except subprocess.TimeoutExpired:
-        return f"npm run {script} did not finish in {STEP_TIMEOUT} seconds."
+        return f"pnpm run {script} did not finish in {STEP_TIMEOUT} seconds."
     if result.returncode == 0:
         return ""
     hint = " A tool is missing. Follow the Development section of README.md." if result.returncode == 127 else ""
-    return f"npm run {script} failed.{hint}\n{(result.stdout + result.stderr).strip()}"
+    return f"pnpm run {script} failed.{hint}\n{(result.stdout + result.stderr).strip()}"
 
 
 def main() -> int:
