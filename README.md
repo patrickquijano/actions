@@ -48,6 +48,7 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
   action.yml                 Action metadata and steps
   README.md                  Inputs, outputs, permissions, and example
 .github/
+  dependabot.yml             Weekly updates for npm packages and pinned actions
   workflows/
     lint.yml                 Format check and linters
     test-<action-name>.yml   Test workflow for one action
@@ -123,7 +124,9 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
 
 5. Add a row to [Available actions](#available-actions), with the action name linked to its README.
 
-6. Run `pnpm run format` and `pnpm run check`, then open a pull request.
+6. Add `/<action-name>` to the `directories` of the `github-actions` entry in `.github/dependabot.yml`. Dependabot then updates the actions that yours uses.
+
+7. Run `pnpm run format` and `pnpm run check`, then open a pull request.
 
 ## Development
 
