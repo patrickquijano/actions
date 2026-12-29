@@ -56,6 +56,7 @@ The actions are not listed in GitHub Marketplace. A listing [requires a single m
   build-composite-action/    Claude Code skill that adds or updates an action
 scripts/
   check-actions.mjs          Check that every action follows the project rules
+pnpm-workspace.yaml          pnpm settings, such as overrides for vulnerable packages
 ```
 
 ## Add a composite action

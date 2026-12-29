@@ -1,0 +1,4 @@
+---
+overrides:
+  # Fixes GHSA-238p-pmpm-9mq7. Remove once micromark-extension-math accepts katex 0.18.2 or later.
+  'micromark-extension-math>katex': ^0.18.2
