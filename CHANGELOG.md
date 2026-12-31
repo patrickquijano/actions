@@ -6,10 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Changed
-
-- Format YAML files with yamlfmt instead of Prettier. `pnpm run format` and `pnpm run check` now need yamlfmt.
-
 ## [0.1.0] - 2026-12-31
 
 ### Added
@@ -18,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Add the `build-composite-action` skill for Claude Code, which creates or updates a composite action with its README and test workflow.
 - Add `pnpm run check`, which checks the format, runs every linter, and checks each action against the project rules.
 - Add formatter and linter settings with no line length limit, no wrapped prose, and no YAML braces except empty ones.
+- Add yamlfmt as the YAML formatter. `pnpm run format` and `pnpm run check` need it.
 - Add Git hooks that check each commit message and report a missing signature.
 - Add contribution guidelines, a code of conduct, and the MIT license.
 
