@@ -1,5 +1,5 @@
 ---
-# Aligned with Prettier, which formats YAML in this repository.
+# Aligned with yamlfmt, which formats YAML in this repository.
 extends: default
 
 ignore:
