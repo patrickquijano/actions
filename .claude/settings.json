@@ -20,7 +20,7 @@
             "type": "command",
             "command": "python3",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.py"],
-            "timeout": 190
+            "timeout": 370
           }
         ]
       }

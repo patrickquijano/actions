@@ -1,4 +1,4 @@
-// Checks every composite action against .claude/rules/composite-actions.md and the README steps.
+// Checks every composite action against .claude/rules/composite-actions.md and docs/add-composite-action.md.
 // Needs the `yaml` package and ShellCheck on the PATH. Exit 0 = clean, 1 = problems found, 127 = ShellCheck is missing.
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -17,7 +17,7 @@ const read = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '');
 function shellcheck(file, script) {
     const result = spawnSync('shellcheck', ['--shell=sh', '--format=gcc', '-'], { input: script, encoding: 'utf8' });
     if (result.error) {
-        console.error('ShellCheck is not installed. Follow the Development section of README.md.');
+        console.error('ShellCheck is not installed. Follow docs/development.md.');
         process.exit(127);
     }
     for (const line of (result.stdout + result.stderr).split('\n').filter(Boolean)) {
@@ -31,8 +31,7 @@ function checkInterface(file, action) {
     for (const [id, input] of Object.entries(action.inputs ?? {})) {
         if (!KEBAB.test(id)) report(file, `input "${id}" is not kebab-case`);
         if (!input?.description) report(file, `input "${id}" has no description`);
-        if (input?.required !== true && input?.default === undefined)
-            report(file, `optional input "${id}" has no default`);
+        if (input?.required !== true && input?.default === undefined) report(file, `optional input "${id}" has no default`);
     }
     for (const [id, output] of Object.entries(action.outputs ?? {})) {
         if (!KEBAB.test(id)) report(file, `output "${id}" is not kebab-case`);
@@ -58,8 +57,7 @@ function checkCompanions(file, name) {
     if (!KEBAB.test(name)) report(file, 'move the action to a kebab-case directory at the repository root');
     if (!existsSync(`${name}/README.md`)) report(file, `add ${name}/README.md`);
     if (!existsSync(`.github/workflows/test-${name}.yml`)) report(file, `add .github/workflows/test-${name}.yml`);
-    if (!read('README.md').includes(`](${name}/README.md)`))
-        report(file, 'add a row to Available actions in README.md');
+    if (!read('README.md').includes(`](${name}/README.md)`)) report(file, 'add a row to Available actions in README.md');
     const updates = parse(read('.github/dependabot.yml'))?.updates ?? [];
     if (!updates.some((update) => update.directories?.includes(`/${name}`))) {
         report(file, `add /${name} to directories in .github/dependabot.yml`);

@@ -27,9 +27,7 @@ class Run:
 
 def _run(args: Sequence[str]) -> Run:
     try:
-        result = subprocess.run(
-            ["git", *args], capture_output=True, text=True, timeout=30, check=False, encoding="utf-8"
-        )
+        result = subprocess.run(["git", *args], capture_output=True, text=True, timeout=30, check=False, encoding="utf-8")
     except (OSError, subprocess.TimeoutExpired) as err:
         return Run(None, error=str(err))
     return Run(result.returncode, result.stdout, result.stderr)

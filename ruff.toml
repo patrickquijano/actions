@@ -1,0 +1,9 @@
+target-version = "py312"
+# Ruff has no off switch for the line length. This is the highest value that it accepts.
+line-length = 65535
+
+[lint]
+# The rule groups that the Ruff documentation lists as a good start.
+select = ["E", "F", "UP", "B", "SIM", "I"]
+# line-too-long: this repository has no line length limit.
+ignore = ["E501"]

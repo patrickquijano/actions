@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. This guide covers how to submit a change. The [README](README.md) covers the [setup and commands](README.md#development) and [how to add an action](README.md#add-a-composite-action).
+Thank you for helping. This guide covers how to submit a change. The [README](README.md) links to the [setup and commands](docs/development.md) and [how to add an action](docs/add-composite-action.md).
 
 ## Branches and commits
 
@@ -9,9 +9,10 @@ Follow the [commit and branch rules](.claude/rules/commits.md). The `commit-msg`
 ## Pull requests
 
 1. Follow the [README rule](CLAUDE.md#readmemd).
-2. Run the check in [Development](README.md#development) and fix every problem.
-3. Open the pull request against `main`. Explain what changed and why. The Lint workflow must pass.
-4. Say when a change breaks existing users of an action, such as a renamed or removed input.
+2. Add an entry to [CHANGELOG.md](CHANGELOG.md) for a change that users can notice, as the [changelog rule](CLAUDE.md#changelogmd) says.
+3. Run `pnpm run check` and fix every problem.
+4. Open the pull request against `main`. Explain what changed and why. The Lint workflow must pass.
+5. Say when a change breaks existing users of an action, such as a renamed or removed input.
 
 ## Reporting issues
 

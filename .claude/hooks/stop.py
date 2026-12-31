@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ("format", "lint:md", "lint:yaml", "lint:actions")
+SCRIPTS = ("format", "lint:md", "lint:yaml", "lint:js", "lint:py", "lint:actions")
 STEP_TIMEOUT = 60
 MAX_REPORT = 4000
 
@@ -31,12 +31,12 @@ def run(script: str) -> str:
             check=False,
         )
     except FileNotFoundError:
-        return "pnpm is not installed. Follow the Development section of README.md."
+        return "pnpm is not installed. Follow docs/development.md."
     except subprocess.TimeoutExpired:
         return f"pnpm run {script} did not finish in {STEP_TIMEOUT} seconds."
     if result.returncode == 0:
         return ""
-    hint = " A tool is missing. Follow the Development section of README.md." if result.returncode == 127 else ""
+    hint = " A tool is missing. Follow docs/development.md." if result.returncode == 127 else ""
     return f"pnpm run {script} failed.{hint}\n{(result.stdout + result.stderr).strip()}"
 
 

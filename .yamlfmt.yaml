@@ -1,0 +1,15 @@
+---
+# Aligned with yamllint, which checks YAML in this repository.
+exclude:
+  - .husky/_/
+  - node_modules/
+  - pnpm-lock.yaml
+
+formatter:
+  drop_merge_tag: true
+  include_document_start: true
+  line_ending: lf
+  retain_line_breaks_single: true
+  # Without the next two settings, yamlfmt changes the text of block scalars that hold blank lines.
+  scan_folded_as_literal: true
+  trim_trailing_whitespace: true

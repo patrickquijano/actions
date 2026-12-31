@@ -24,9 +24,11 @@ def commands(path: str) -> list[list[str]]:
     if suffix == ".md":
         return [prettier, [str(BIN / "markdownlint-cli2"), "--no-globs", f":{path}"]]
     if suffix in {".yml", ".yaml"}:
-        return [prettier, ["yamllint", "--strict", f"./{path}"]]
-    if suffix in {".json", ".jsonc"}:
-        return [prettier]
+        return [["yamlfmt", path], ["yamllint", "--strict", f"./{path}"]]
+    if suffix in {".js", ".cjs", ".mjs", ".json", ".jsonc"}:
+        return [prettier, [str(BIN / "eslint"), "--max-warnings", "0", f"./{path}"]]
+    if suffix == ".py":
+        return [["ruff", "format", f"./{path}"], ["ruff", "check", f"./{path}"]]
     return []
 
 
@@ -34,11 +36,9 @@ def run(command: list[str]) -> str:
     """Run one command from the repo root; return "" on success, else its report."""
     name = Path(command[0]).name
     try:
-        result = subprocess.run(
-            command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=STEP_TIMEOUT, check=False
-        )
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=STEP_TIMEOUT, check=False)
     except FileNotFoundError:
-        return f"{name} is not installed. Follow the Development section of README.md."
+        return f"{name} is not installed. Follow docs/development.md."
     except subprocess.TimeoutExpired:
         return f"{name} did not finish in {STEP_TIMEOUT} seconds."
     return "" if result.returncode == 0 else f"{name} failed:\n{(result.stdout + result.stderr).strip()}"

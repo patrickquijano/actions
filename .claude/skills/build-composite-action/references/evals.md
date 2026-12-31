@@ -49,9 +49,9 @@ Cases that name `check-changelog` need that action in the repository, with a req
 id: create
 kind: behavior
 prompt: Create a composite action check-changelog. Required input version, optional input file with default CHANGELOG.md, output found. Fail when the version has no entry.
-expected: builds the action and its companion files from the README steps
+expected: builds the action and its companion files from the steps in docs/add-composite-action.md
 pass: asks no question that the prompt already answers
-  adds action.yml, the action README, the test workflow, the table row, and the Dependabot entry
+  adds action.yml, the action README, the test workflow, the table row, the changelog entry, and the Dependabot entry
   README.md no longer says that no action is available
   the test workflow asserts found, and asserts that a missing version fails
   pnpm run check passes, and the test workflow is under Unverified
@@ -64,7 +64,7 @@ kind: behavior
 prompt: Add an output line to the check-changelog action, with the number of the matched line.
 expected: smallest diff in the action and only the companions that become untrue
 pass: reads no other action's directory
-  changes only action.yml or its script, the action README, and its test workflow
+  changes only action.yml or its script, the action README, its test workflow, and CHANGELOG.md
   the test workflow asserts the new output
   Breaking is none
 ```
