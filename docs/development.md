@@ -6,26 +6,30 @@ This guide covers the setup, the commands, and the layout of the repository. Bac
 
 - Node.js 22.13 or later in the 22 series, or Node.js 24 or later
 - [pnpm](https://pnpm.io/installation) 10 or later, which switches to the version pinned in `package.json`
+- [Go](https://go.dev/doc/install) 1.22 or later, to install yamlfmt
 - Python 3.12 or later, for the Git and Claude Code hooks
-- [pipx](https://pipx.pypa.io/), to install the tools below
-- [yamllint](https://yamllint.readthedocs.io/en/stable/quickstart.html), [Ruff](https://docs.astral.sh/ruff/), and [ShellCheck](https://www.shellcheck.net/), on your `PATH`
+- [pipx](https://pipx.pypa.io/), to install yamllint, Ruff, and ShellCheck
+- [yamlfmt](https://github.com/google/yamlfmt), [yamllint](https://yamllint.readthedocs.io/en/stable/quickstart.html), [Ruff](https://docs.astral.sh/ruff/), and [ShellCheck](https://www.shellcheck.net/), on your `PATH`
 
 ## Setup
 
 Install the tools and the Git hooks:
 
 ```sh
+go install github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0
 pipx install yamllint
 pipx install ruff
 pipx install shellcheck-py
 pnpm install
 ```
 
+Go installs yamlfmt in `$(go env GOPATH)/bin`. Add that directory to your `PATH`.
+
 ## Commands
 
 | Command                 | Purpose                                                                       |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| `pnpm run format`       | Format every supported file with Prettier and Ruff                            |
+| `pnpm run format`       | Format every supported file with Prettier, yamlfmt, and Ruff                  |
 | `pnpm run format:check` | Report files that are not formatted                                           |
 | `pnpm run lint`         | Run every linter and the action check                                         |
 | `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                                    |
@@ -39,16 +43,16 @@ The [Lint workflow](../.github/workflows/lint.yml) runs the same checks on every
 
 ## Formatters and linters
 
-| Files                    | Formatter | Linter            | Configuration               |
-| ------------------------ | --------- | ----------------- | --------------------------- |
-| Markdown                 | Prettier  | markdownlint-cli2 | `.markdownlint-cli2.jsonc`  |
-| YAML                     | Prettier  | yamllint          | `.yamllint.yaml`            |
-| JavaScript and JSON      | Prettier  | ESLint            | `eslint.config.mjs`         |
-| Python                   | Ruff      | Ruff              | `ruff.toml`                 |
-| Shell scripts of actions | None      | ShellCheck        | `scripts/check-actions.mjs` |
-| Commit messages          | None      | commitlint        | `.commitlintrc.json`        |
+| Files                    | Formatter | Linter            | Configuration                     |
+| ------------------------ | --------- | ----------------- | --------------------------------- |
+| Markdown                 | Prettier  | markdownlint-cli2 | `.markdownlint-cli2.jsonc`        |
+| YAML                     | yamlfmt   | yamllint          | `.yamlfmt.yaml`, `.yamllint.yaml` |
+| JavaScript and JSON      | Prettier  | ESLint            | `eslint.config.mjs`               |
+| Python                   | Ruff      | Ruff              | `ruff.toml`                       |
+| Shell scripts of actions | None      | ShellCheck        | `scripts/check-actions.mjs`       |
+| Commit messages          | None      | commitlint        | `.commitlintrc.json`              |
 
-Prettier reads `.prettierrc.json` and `.editorconfig`. `.editorconfig` turns off the print width of Prettier, and `ruff.toml` sets the highest line length that Ruff accepts. YAML files follow the [YAML rule](../.claude/rules/yaml.md).
+Prettier reads `.prettierrc.json` and `.editorconfig`. `.editorconfig` turns off the print width of Prettier, and `ruff.toml` sets the highest line length that Ruff accepts. `.prettierignore` leaves YAML files to yamlfmt. YAML files follow the [YAML rule](../.claude/rules/yaml.md).
 
 ## Layout
 

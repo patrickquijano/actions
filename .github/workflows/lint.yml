@@ -37,6 +37,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install yamllint
         run: pipx install yamllint==1.38.0
+      # Uses the Go version that is preinstalled on the runner.
+      - name: Install yamlfmt
+        run: |-
+          go install github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0
+          printf '%s\n' "$(go env GOPATH)/bin" >> "${GITHUB_PATH}"
       - name: Install Ruff
         run: pipx install ruff==0.17.8
       - name: Install ShellCheck

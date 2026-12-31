@@ -6,8 +6,8 @@
     "node": "^22.13.0 || >=24"
   },
   "scripts": {
-    "format": "prettier --write . && ruff format .",
-    "format:check": "prettier --check . && ruff format --check .",
+    "format": "prettier --write . && yamlfmt . && ruff format .",
+    "format:check": "prettier --check . && yamlfmt -lint . && ruff format --check .",
     "lint": "pnpm run lint:md && pnpm run lint:yaml && pnpm run lint:js && pnpm run lint:py && pnpm run lint:actions",
     "lint:actions": "node scripts/check-actions.mjs",
     "lint:js": "eslint --max-warnings 0 .",

@@ -31,7 +31,7 @@ In Claude Code, run `/build-composite-action <what the action does>` to do these
          shell: sh
          env:
            GREET_NAME: ${{ inputs.name }}
-         run: |
+         run: |-
            greeting="Hello, ${GREET_NAME}"
            printf '%s\n' "${greeting}"
            printf 'greeting=%s\n' "${greeting}" >> "${GITHUB_OUTPUT}"
