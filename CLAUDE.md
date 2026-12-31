@@ -1,18 +1,26 @@
 # actions
 
-`README.md` owns the action list, usage, versioning, layout, steps to add an action, prerequisites, and commands. Read it before you change the repository.
+`README.md` is the entry page. It owns the action list, usage, and versioning, and links to the guides in `docs/`: steps to add an action, development (prerequisites, commands, linters, layout), and releasing. Read `README.md` and the guide for your task before you change the repository.
 
 ## README.md
 
-- Update `README.md` in the same pull request as every change to the repository. Skip the edit only when every statement in `README.md` stays true and complete, and say so in the pull request.
-- Package script, tool, minimum version, path, or release practice changed → update the section that names it.
+- Always update `README.md`, or the `docs/` guide that it links to, in the same pull request as every change to the repository.
+- Keep `README.md` modular: a summary and a link per topic, at most 200 lines. Put details in one `docs/<topic>.md` per topic, and link every guide from `README.md`.
+- Package script, tool, minimum version, path, or release practice changed → update the section or guide that names it.
 - Input, output, or permission changed → update the README in the action's own directory.
-- Never copy `README.md` content into this file or `.claude/rules/`. Refer to the section by name. When they disagree, check the repository files, then fix the wrong side in the same change.
+- `README.md` and `docs/` never conflict with this file or `.claude/rules/`. On a conflict the rule wins: fix the document in the same change. The repository files show that the rule is outdated → ask the user.
+- Never copy content between `README.md`, `docs/`, this file, and `.claude/rules/`. Refer to the section by name.
+
+## CHANGELOG.md
+
+- Add an entry under `Unreleased` in the same pull request as every change that a user of the repository can notice. Follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+- Never create a tag `vX.Y.Z` unless `CHANGELOG.md` on `main` has the section `## [X.Y.Z] - YYYY-MM-DD`. The first version is `0.1.0`. Steps: `docs/releasing.md`.
+- Never change the entries of a version that has a tag.
 
 ## Architecture
 
 - Each action is self-contained. `.claude/rules/composite-actions.md` states how one action calls another.
-- Prettier owns the layout of Markdown, YAML, and JSON. markdownlint-cli2 and yamllint check only what Prettier does not decide, so a new lint rule must accept Prettier output.
+- Prettier owns the layout of Markdown, YAML, JavaScript, and JSON, and Ruff owns the layout of Python. The linters check only what the formatter does not decide, so a new lint rule must accept formatter output.
 - `.editorconfig` feeds Prettier its indent width. Change both tools' settings together.
 - `.husky/` holds the Git hooks. `.claude/hooks/` formats and lints after each edit and again before Claude stops.
 
@@ -39,7 +47,8 @@
 
 - [ ] `pnpm run check` passes.
 - [ ] A changed action has a test workflow that covers the change.
-- [ ] `README.md` matches the repository.
+- [ ] `README.md` and `docs/` are updated and match the repository and the rules.
+- [ ] `CHANGELOG.md` has an entry for each change that a user can notice.
 
 ## Maintenance
 
