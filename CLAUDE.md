@@ -21,7 +21,8 @@
 
 - Each action is self-contained. `.claude/rules/composite-actions.md` states how one action calls another.
 - Prettier owns the layout of Markdown, YAML, JavaScript, and JSON, and Ruff owns the layout of Python. The linters check only what the formatter does not decide, so a new lint rule must accept formatter output.
-- `.editorconfig` feeds Prettier its indent width. Change both tools' settings together.
+- `.editorconfig` feeds Prettier its indent width and turns off its print width. Change both tools' settings together.
+- No linter or formatter limits the line length, and prose is never wrapped: write each paragraph on one line.
 - `.husky/` holds the Git hooks. `.claude/hooks/` formats and lints after each edit and again before Claude stops.
 
 ## Precedence

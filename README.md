@@ -52,11 +52,11 @@ The actions are not in GitHub Marketplace, because a listing [requires a single 
 
 Versions follow [Semantic Versioning](https://semver.org/). One tag covers the whole repository, so it releases every action. [CHANGELOG.md](CHANGELOG.md) lists the changes of each version.
 
-| Reference | Example | Behavior |
-| --- | --- | --- |
-| Full commit SHA | `@<40-character SHA>` | Never changes. This is the safest reference, because [tags can be moved or deleted](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions). |
-| Version tag | `@v1.2.3` | Names one release. |
-| Major version tag | `@v1` | Moves to the newest release of that major version. Available from `v1.0.0`. |
+| Reference         | Example               | Behavior                                                                                                                                                                                             |
+| ----------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full commit SHA   | `@<40-character SHA>` | Never changes. This is the safest reference, because [tags can be moved or deleted](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions). |
+| Version tag       | `@v1.2.3`             | Names one release.                                                                                                                                                                                   |
+| Major version tag | `@v1`                 | Moves to the newest release of that major version. Available from `v1.0.0`.                                                                                                                          |
 
 Before `v1.0.0`, a minor version can contain a breaking change. If the [tags page](https://github.com/patrickquijano/actions/tags) is empty, use a commit SHA.
 

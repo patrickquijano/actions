@@ -23,32 +23,32 @@ pnpm install
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm run format` | Format every supported file with Prettier and Ruff |
-| `pnpm run format:check` | Report files that are not formatted |
-| `pnpm run lint` | Run every linter and the action check |
-| `pnpm run lint:md` | Lint Markdown files with markdownlint-cli2 |
-| `pnpm run lint:yaml` | Lint YAML files with yamllint, where a warning is an error |
-| `pnpm run lint:js` | Lint JavaScript and JSON files with ESLint, where a warning is an error |
-| `pnpm run lint:py` | Lint Python files with Ruff |
+| Command                 | Purpose                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `pnpm run format`       | Format every supported file with Prettier and Ruff                            |
+| `pnpm run format:check` | Report files that are not formatted                                           |
+| `pnpm run lint`         | Run every linter and the action check                                         |
+| `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                                    |
+| `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error                    |
+| `pnpm run lint:js`      | Lint JavaScript and JSON files with ESLint, where a warning is an error       |
+| `pnpm run lint:py`      | Lint Python files with Ruff                                                   |
 | `pnpm run lint:actions` | Check every action against the project rules, with ShellCheck for its scripts |
-| `pnpm run check` | Run the format check, the linters, and the action check |
+| `pnpm run check`        | Run the format check, the linters, and the action check                       |
 
 The [Lint workflow](../.github/workflows/lint.yml) runs the same checks on every pull request and on every push to `main`.
 
 ## Formatters and linters
 
-| Files | Formatter | Linter | Configuration |
-| --- | --- | --- | --- |
-| Markdown | Prettier | markdownlint-cli2 | `.markdownlint-cli2.jsonc` |
-| YAML | Prettier | yamllint | `.yamllint.yaml` |
-| JavaScript and JSON | Prettier | ESLint | `eslint.config.mjs` |
-| Python | Ruff | Ruff | `ruff.toml` |
-| Shell scripts of actions | None | ShellCheck | `scripts/check-actions.mjs` |
-| Commit messages | None | commitlint | `.commitlintrc.json` |
+| Files                    | Formatter | Linter            | Configuration               |
+| ------------------------ | --------- | ----------------- | --------------------------- |
+| Markdown                 | Prettier  | markdownlint-cli2 | `.markdownlint-cli2.jsonc`  |
+| YAML                     | Prettier  | yamllint          | `.yamllint.yaml`            |
+| JavaScript and JSON      | Prettier  | ESLint            | `eslint.config.mjs`         |
+| Python                   | Ruff      | Ruff              | `ruff.toml`                 |
+| Shell scripts of actions | None      | ShellCheck        | `scripts/check-actions.mjs` |
+| Commit messages          | None      | commitlint        | `.commitlintrc.json`        |
 
-Prettier reads `.prettierrc.json` and `.editorconfig`. YAML files follow the [YAML rule](../.claude/rules/yaml.md).
+Prettier reads `.prettierrc.json` and `.editorconfig`. `.editorconfig` turns off the print width of Prettier, and `ruff.toml` sets the highest line length that Ruff accepts. YAML files follow the [YAML rule](../.claude/rules/yaml.md).
 
 ## Layout
 

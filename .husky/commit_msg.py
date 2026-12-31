@@ -64,9 +64,7 @@ class Run:
 
 def _run(argv: Sequence[str], cwd: str | None, timeout: int) -> Run:
     try:
-        result = subprocess.run(
-            list(argv), capture_output=True, text=True, cwd=cwd, timeout=timeout, check=False, encoding="utf-8"
-        )
+        result = subprocess.run(list(argv), capture_output=True, text=True, cwd=cwd, timeout=timeout, check=False, encoding="utf-8")
     except (OSError, subprocess.TimeoutExpired) as err:
         return Run(None, error=str(err))
     return Run(result.returncode, result.stdout, result.stderr)
@@ -192,10 +190,7 @@ def public_key(signing_key: str, deps: Deps) -> str:
     literal = re.sub(r"^key::", "", signing_key)
     key_path = expand_home(literal, deps)
     pub_path = key_path if key_path.endswith(".pub") else f"{key_path}.pub"
-    if re.match(r"(ssh-|ecdsa-|sk-)", literal):
-        text = literal
-    else:
-        text = deps.read_file(pub_path if deps.exists(pub_path) else key_path)
+    text = literal if re.match(r"(ssh-|ecdsa-|sk-)", literal) else deps.read_file(pub_path if deps.exists(pub_path) else key_path)
     return " ".join(text.split()[:2])
 
 

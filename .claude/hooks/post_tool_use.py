@@ -36,9 +36,7 @@ def run(command: list[str]) -> str:
     """Run one command from the repo root; return "" on success, else its report."""
     name = Path(command[0]).name
     try:
-        result = subprocess.run(
-            command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=STEP_TIMEOUT, check=False
-        )
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=STEP_TIMEOUT, check=False)
     except FileNotFoundError:
         return f"{name} is not installed. Follow docs/development.md."
     except subprocess.TimeoutExpired:
