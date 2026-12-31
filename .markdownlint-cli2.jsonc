@@ -4,9 +4,9 @@
   "config": {
     // Turns off every rule that can conflict with Prettier.
     "extends": "markdownlint/style/prettier",
-    "MD024": false, // no-duplicate-heading
-    "MD025": false, // single-h1
-    "MD033": false, // no-inline-html
-    "MD041": false // first-line-h1
+    // no-duplicate-heading: every version in CHANGELOG.md repeats headings such as "Added".
+    "MD024": { "siblings_only": true },
+    // first-line-h1: LICENSE.md starts with the license name as plain text.
+    "MD041": false
   }
 }
