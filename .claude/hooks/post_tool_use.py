@@ -25,8 +25,10 @@ def commands(path: str) -> list[list[str]]:
         return [prettier, [str(BIN / "markdownlint-cli2"), "--no-globs", f":{path}"]]
     if suffix in {".yml", ".yaml"}:
         return [prettier, ["yamllint", "--strict", f"./{path}"]]
-    if suffix in {".json", ".jsonc"}:
-        return [prettier]
+    if suffix in {".js", ".cjs", ".mjs", ".json", ".jsonc"}:
+        return [prettier, [str(BIN / "eslint"), "--max-warnings", "0", f"./{path}"]]
+    if suffix == ".py":
+        return [["ruff", "format", f"./{path}"], ["ruff", "check", f"./{path}"]]
     return []
 
 

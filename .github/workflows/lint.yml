@@ -37,6 +37,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install yamllint
         run: pipx install yamllint==1.38.0
+      - name: Install Ruff
+        run: pipx install ruff==0.17.8
       - name: Install ShellCheck
         run: pipx install shellcheck-py==0.12.0.1
       - name: Check formatting
@@ -47,6 +49,12 @@ jobs:
       - name: Lint YAML
         if: ${{ !cancelled() }}
         run: pnpm run lint:yaml
+      - name: Lint JavaScript and JSON
+        if: ${{ !cancelled() }}
+        run: pnpm run lint:js
+      - name: Lint Python
+        if: ${{ !cancelled() }}
+        run: pnpm run lint:py
       - name: Check the actions
         if: ${{ !cancelled() }}
         run: pnpm run lint:actions

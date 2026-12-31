@@ -1,0 +1,6 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+# The rule groups that the Ruff documentation lists as a good start.
+select = ["E", "F", "UP", "B", "SIM", "I"]

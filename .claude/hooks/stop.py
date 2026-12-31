@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ("format", "lint:md", "lint:yaml", "lint:actions")
+SCRIPTS = ("format", "lint:md", "lint:yaml", "lint:js", "lint:py", "lint:actions")
 STEP_TIMEOUT = 60
 MAX_REPORT = 4000
 
