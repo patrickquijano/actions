@@ -122,7 +122,8 @@ In Claude Code, run `/build-composite-action <what the action does>` to do these
        strategy:
          fail-fast: false
          matrix:
-           container: ['', alpine:3, fedora:latest, registry.access.redhat.com/ubi10/ubi]
+           container:
+             ['', alpine:3, fedora:latest, registry.access.redhat.com/ubi10/ubi]
        steps:
          - id: greet
            uses: $/greet
@@ -158,15 +159,15 @@ pipx install yamllint shellcheck-py
 pnpm install
 ```
 
-| Command                 | Purpose                                                                       |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `pnpm run format`       | Format Markdown, YAML, and JSON files with Prettier                           |
-| `pnpm run format:check` | Report files that are not formatted                                           |
-| `pnpm run lint`         | Run every linter and the action check                                         |
-| `pnpm run lint:md`      | Lint Markdown files with markdownlint-cli2                                    |
-| `pnpm run lint:yaml`    | Lint YAML files with yamllint, where a warning is an error                    |
+| Command | Purpose |
+| --- | --- |
+| `pnpm run format` | Format Markdown, YAML, and JSON files with Prettier |
+| `pnpm run format:check` | Report files that are not formatted |
+| `pnpm run lint` | Run every linter and the action check |
+| `pnpm run lint:md` | Lint Markdown files with markdownlint-cli2 |
+| `pnpm run lint:yaml` | Lint YAML files with yamllint, where a warning is an error |
 | `pnpm run lint:actions` | Check every action against the project rules, with ShellCheck for its scripts |
-| `pnpm run check`        | Run the format check, the linters, and the action check                       |
+| `pnpm run check` | Run the format check, the linters, and the action check |
 
 The [Lint workflow](.github/workflows/lint.yml) runs the same checks on every pull request and on every push to `main`.
 
