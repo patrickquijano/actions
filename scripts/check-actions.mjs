@@ -1,4 +1,4 @@
-// Checks every composite action against .claude/rules/composite-actions.md and the README steps.
+// Checks every composite action against .claude/rules/composite-actions.md and docs/add-composite-action.md.
 // Needs the `yaml` package and ShellCheck on the PATH. Exit 0 = clean, 1 = problems found, 127 = ShellCheck is missing.
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -23,7 +23,7 @@ function shellcheck(file, script) {
     );
     if (result.error) {
         console.error(
-            'ShellCheck is not installed. Follow the Development section of README.md.'
+            'ShellCheck is not installed. Follow docs/development.md.'
         );
         process.exit(127);
     }

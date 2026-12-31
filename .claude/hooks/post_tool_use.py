@@ -40,7 +40,7 @@ def run(command: list[str]) -> str:
             command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=STEP_TIMEOUT, check=False
         )
     except FileNotFoundError:
-        return f"{name} is not installed. Follow the Development section of README.md."
+        return f"{name} is not installed. Follow docs/development.md."
     except subprocess.TimeoutExpired:
         return f"{name} did not finish in {STEP_TIMEOUT} seconds."
     return "" if result.returncode == 0 else f"{name} failed:\n{(result.stdout + result.stderr).strip()}"
